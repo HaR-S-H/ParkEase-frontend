@@ -1,0 +1,31 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
+@import "./tailwind.css";
+
+:root {
+	--font-heading: 'Space Grotesk', 'Trebuchet MS', sans-serif;
+	--font-body: 'Manrope', 'Segoe UI', sans-serif;
+}
+
+html,
+body {
+	margin: 0;
+	min-height: 100%;
+}
+
+body {
+	font-family: var(--font-body);
+	background:
+		radial-gradient(1200px 700px at 10% -10%, color-mix(in srgb, #8a7255 36%, transparent), transparent 56%),
+		radial-gradient(900px 700px at 110% 110%, color-mix(in srgb, #2563eb 18%, transparent), transparent 58%),
+		linear-gradient(180deg, #f8f5ef 0%, #f4f6fa 52%, #eceff5 100%);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+ui-card-title {
+	font-family: var(--font-heading);
+}

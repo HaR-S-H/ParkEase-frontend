@@ -1,0 +1,68 @@
+.profile-shell {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+}
+
+.profile-card {
+  width: min(100%, 52rem);
+}
+
+.eyebrow {
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--muted-foreground) 65%, #8a7255 35%);
+}
+
+.profile-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.metric {
+  border: 1px solid color-mix(in srgb, var(--border) 86%, #8a7255 14%);
+  border-radius: var(--radius-lg);
+  padding: 0.8rem;
+  display: grid;
+  gap: 0.2rem;
+
+  span {
+    color: var(--muted-foreground);
+    font-size: 0.78rem;
+  }
+
+  strong {
+    font-size: 0.98rem;
+    font-weight: 600;
+  }
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.animate-in {
+  animation: riseIn 430ms ease-out both;
+}
+
+@media (max-width: 760px) {
+  .profile-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@keyframes riseIn {
+  from {
+    transform: translateY(12px) scale(0.985);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}

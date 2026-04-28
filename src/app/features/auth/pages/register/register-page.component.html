@@ -1,0 +1,137 @@
+<section class="register-shell">
+  <ui-card class="register-card animate-in">
+    <ui-card-header>
+      <p class="eyebrow">Driver Onboarding</p>
+      <ui-card-title class="register-title">Create Your ParkEase Account</ui-card-title>
+      <ui-card-description>
+        This form posts multipart data to the auth service through API Gateway.
+      </ui-card-description>
+    </ui-card-header>
+
+    <ui-card-content>
+      @if (errorMessage()) {
+        <ui-alert variant="destructive" [title]="errorMessage()" class="mb-4"></ui-alert>
+      }
+
+      @if (successMessage()) {
+        <ui-alert [title]="successMessage()" class="mb-4"></ui-alert>
+      }
+
+      @if (resendMessage()) {
+        <ui-alert [title]="resendMessage()" class="mb-4"></ui-alert>
+      }
+
+      <form class="form-grid" (ngSubmit)="onSubmit()">
+        <div class="field-grid col-span-2">
+          <ui-label for="fullName">Full Name</ui-label>
+          <ui-input
+            id="fullName"
+            placeholder="Harsh Gupta"
+            [ngModel]="fullName()"
+            (ngModelChange)="fullName.set($event)"
+            name="fullName"
+          ></ui-input>
+        </div>
+
+        <div class="field-grid">
+          <ui-label for="email">Email</ui-label>
+          <ui-input
+            id="email"
+            type="email"
+            placeholder="you@parkease.com"
+            [ngModel]="email()"
+            (ngModelChange)="email.set($event)"
+            name="email"
+          ></ui-input>
+
+          <a
+            href="#"
+            class="inline-link"
+            (click)="$event.preventDefault(); resendVerification()"
+          >
+            {{ resendLoading() ? 'Sending...' : 'Resend verification email' }}
+          </a>
+        </div>
+
+        <div class="field-grid">
+          <ui-label for="phone">Phone</ui-label>
+          <ui-input
+            id="phone"
+            placeholder="+91xxxxxxxxxx"
+            [ngModel]="phone()"
+            (ngModelChange)="phone.set($event)"
+            name="phone"
+          ></ui-input>
+        </div>
+
+        <div class="field-grid">
+          <ui-label for="role">Role</ui-label>
+          <select
+            id="role"
+            class="role-select"
+            [ngModel]="role()"
+            (ngModelChange)="role.set($event)"
+            name="role"
+          >
+            @for (option of roleOptions; track option) {
+              <option [value]="option">{{ option }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="field-grid">
+          <ui-label for="vehiclePlate">Vehicle Plate</ui-label>
+          <ui-input
+            id="vehiclePlate"
+            placeholder="UP32AB1234"
+            [ngModel]="vehiclePlate()"
+            (ngModelChange)="vehiclePlate.set($event)"
+            name="vehiclePlate"
+          ></ui-input>
+        </div>
+
+        <div class="field-grid col-span-2">
+          <ui-label for="password">Password</ui-label>
+          <ui-input
+            id="password"
+            type="password"
+            placeholder="Minimum 6 characters"
+            [ngModel]="password()"
+            (ngModelChange)="password.set($event)"
+            name="password"
+          ></ui-input>
+        </div>
+
+        <div class="field-grid col-span-2">
+          <ui-label for="profilePic">Profile Picture (optional)</ui-label>
+          <input id="profilePic" type="file" accept="image/*" class="file-input" (change)="onProfilePicChanged($event)" />
+        </div>
+
+        <ui-button class="col-span-2 w-full mt-2" type="submit" [disabled]="loading()">
+          {{ loading() ? 'Creating Account...' : 'Create Account' }}
+        </ui-button>
+      </form>
+
+      <div class="google-wrap">
+        <div class="separator-line">
+          <ui-separator></ui-separator>
+          <span>or continue with</span>
+          <ui-separator></ui-separator>
+        </div>
+
+        <div class="google-button">
+          <div #googleButtonRef></div>
+        </div>
+      </div>
+    </ui-card-content>
+
+    <ui-card-footer class="footer-row">
+      <span>Already registered?</span>
+      <a routerLink="/auth/login">Sign in</a>
+    </ui-card-footer>
+
+    <div class="px-6 pb-4 text-center text-sm text-slate-600">
+      Resend verification email is available from the email field above.
+    </div>
+  </ui-card>
+</section>

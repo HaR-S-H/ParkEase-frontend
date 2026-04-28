@@ -1,0 +1,89 @@
+<div class="min-h-screen flex items-center justify-center px-4 py-8 bg-gradient-to-br from-slate-50 to-slate-100">
+  <!-- Gradient orbs for visual interest -->
+  <div class="absolute inset-0 overflow-hidden pointer-events-none">
+    <div class="absolute -top-32 -right-32 w-96 h-96 bg-gradient-radial from-primary/10 to-transparent rounded-full blur-3xl"></div>
+    <div class="absolute -bottom-32 -left-32 w-96 h-96 bg-gradient-radial from-secondary/10 to-transparent rounded-full blur-3xl"></div>
+  </div>
+
+  <ui-card class="w-full max-w-md shadow-lg backdrop-blur-sm bg-white/95 relative z-10">
+    <!-- Loading state -->
+    <div *ngIf="isLoading()" class="p-8 text-center">
+      <div class="inline-flex items-center justify-center w-12 h-12 mb-4 bg-primary/10 rounded-full">
+        <div class="w-8 h-8 border-4 border-primary/20 border-t-primary rounded-full animate-spin"></div>
+      </div>
+      <ui-card-title class="text-2xl font-semibold mb-2">Verifying Email</ui-card-title>
+      <ui-card-description>
+        Please wait while we verify your email address...
+      </ui-card-description>
+    </div>
+
+    <!-- Success state -->
+    <div *ngIf="isSuccess() && !isLoading()" class="p-8 text-center">
+      <div class="inline-flex items-center justify-center w-12 h-12 mb-4 bg-green-100 rounded-full">
+        <svg
+          class="w-6 h-6 text-green-600"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M5 13l4 4L19 7"
+          ></path>
+        </svg>
+      </div>
+      <ui-card-title class="text-2xl font-semibold mb-2">Email Verified!</ui-card-title>
+      <ui-card-description class="mb-6">
+        Your email has been successfully verified. You can now log in to your account.
+      </ui-card-description>
+      <p class="text-sm text-slate-600">Redirecting to login page...</p>
+    </div>
+
+    <!-- Error state -->
+    <div *ngIf="isError() && !isLoading()" class="p-8">
+      <div class="mb-6">
+        <div class="inline-flex items-center justify-center w-12 h-12 mb-4 bg-red-100 rounded-full">
+          <svg
+            class="w-6 h-6 text-red-600"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M6 18L18 6M6 6l12 12"
+            ></path>
+          </svg>
+        </div>
+        <ui-card-title class="text-2xl font-semibold mb-2">Verification Failed</ui-card-title>
+      </div>
+
+      <ui-alert variant="destructive" class="mb-6">
+        <div class="text-sm">{{ errorMessage() }}</div>
+      </ui-alert>
+
+      <div class="space-y-3">
+        <button
+          uiButton
+          (click)="redirectToResend()"
+          class="w-full"
+        >
+          Back to Login
+        </button>
+
+        <a
+          routerLink="/auth/login"
+          uiButton
+          variant="outline"
+          class="w-full block text-center"
+        >
+          Back to Login
+        </a>
+      </div>
+    </div>
+  </ui-card>
+</div>

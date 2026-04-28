@@ -1,0 +1,79 @@
+<section class="auth-page-shell">
+  <div class="bg-orb bg-orb-a"></div>
+  <div class="bg-orb bg-orb-b"></div>
+
+  <ui-card class="auth-card animate-in">
+    <ui-card-header>
+      <p class="eyebrow">ParkEase Access</p>
+      <ui-card-title class="auth-title">Welcome Back</ui-card-title>
+      <ui-card-description class="auth-subtitle">
+        Sign in through API Gateway and continue to your parking control center.
+      </ui-card-description>
+    </ui-card-header>
+
+    <ui-card-content class="space-y-4">
+      @if (errorMessage()) {
+        <ui-alert variant="destructive" [title]="errorMessage()"></ui-alert>
+      }
+
+      @if (inlineMessage()) {
+        <ui-alert [title]="inlineMessage()"></ui-alert>
+      }
+
+      <form class="space-y-4" (ngSubmit)="onSubmit()">
+        <div class="field-grid">
+          <ui-label for="email">Email</ui-label>
+          <ui-input
+            id="email"
+            type="email"
+            placeholder="you@parkease.com"
+            [ngModel]="email()"
+            (ngModelChange)="email.set($event)"
+            name="email"
+          ></ui-input>
+        </div>
+
+        <div class="field-grid">
+          <ui-label for="password">Password</ui-label>
+          <ui-input
+            id="password"
+            type="password"
+            placeholder="Enter your password"
+            [ngModel]="password()"
+            (ngModelChange)="password.set($event)"
+            name="password"
+          ></ui-input>
+        </div>
+
+        <ui-button class="w-full" type="submit" [disabled]="loading()">
+          {{ loading() ? 'Signing In...' : 'Sign In' }}
+        </ui-button>
+      </form>
+
+      <div class="google-wrap">
+        <div class="separator-line">
+          <ui-separator></ui-separator>
+          <span>or continue with</span>
+          <ui-separator></ui-separator>
+        </div>
+
+        <div #googleButtonRef class="google-button"></div>
+      </div>
+    </ui-card-content>
+
+    <ui-card-footer class="footer-row">
+      <span>New to ParkEase?</span>
+      <a routerLink="/auth/register">Create account</a>
+    </ui-card-footer>
+
+    <div class="px-6 py-4 border-t border-slate-200 space-y-2 text-center text-sm">
+      <a
+        href="#"
+        class="inline-link"
+        (click)="$event.preventDefault(); triggerForgotPassword()"
+      >
+        Forgot password?
+      </a>
+    </div>
+  </ui-card>
+</section>

@@ -1,0 +1,42 @@
+<section class="profile-shell">
+  <ui-card class="profile-card animate-in">
+    <ui-card-header>
+      <p class="eyebrow">Auth Service</p>
+      <ui-card-title>Session Profile</ui-card-title>
+      <ui-card-description>
+        This screen confirms token-authenticated profile calls through API Gateway.
+      </ui-card-description>
+    </ui-card-header>
+
+    <ui-card-content class="space-y-4">
+      @if (message()) {
+        <ui-alert [description]="message()"></ui-alert>
+      }
+
+      @if (errorMessage()) {
+        <ui-alert variant="destructive" [description]="errorMessage()"></ui-alert>
+      }
+
+      @if (user(); as currentUser) {
+        <div class="profile-grid">
+          <div class="metric"><span>Name</span><strong>{{ currentUser.fullName }}</strong></div>
+          <div class="metric"><span>Email</span><strong>{{ currentUser.email }}</strong></div>
+          <div class="metric"><span>Role</span><strong>{{ currentUser.role }}</strong></div>
+          <div class="metric"><span>Phone</span><strong>{{ currentUser.phone }}</strong></div>
+          <div class="metric"><span>Vehicle</span><strong>{{ currentUser.vehiclePlate }}</strong></div>
+          <div class="metric"><span>Created</span><strong>{{ currentUser.createdAt | date: 'medium' }}</strong></div>
+        </div>
+      }
+
+      <div class="actions">
+        <ui-button [disabled]="loading()" (clicked)="fetchProfile()">
+          {{ loading() ? 'Syncing...' : 'Sync Profile' }}
+        </ui-button>
+        <ui-button variant="secondary" [disabled]="loading()" (clicked)="refreshToken()">
+          Refresh Token
+        </ui-button>
+        <ui-button variant="outline" [disabled]="loading()" (clicked)="logout()">Logout</ui-button>
+      </div>
+    </ui-card-content>
+  </ui-card>
+</section>

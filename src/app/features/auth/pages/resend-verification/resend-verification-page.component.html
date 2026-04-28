@@ -1,0 +1,76 @@
+<div class="min-h-screen flex items-center justify-center px-4 py-8 bg-gradient-to-br from-slate-50 to-slate-100">
+  <!-- Gradient orbs for visual interest -->
+  <div class="absolute inset-0 overflow-hidden pointer-events-none">
+    <div class="absolute -top-32 -right-32 w-96 h-96 bg-gradient-radial from-primary/10 to-transparent rounded-full blur-3xl"></div>
+    <div class="absolute -bottom-32 -left-32 w-96 h-96 bg-gradient-radial from-secondary/10 to-transparent rounded-full blur-3xl"></div>
+  </div>
+
+  <ui-card class="w-full max-w-md shadow-lg backdrop-blur-sm bg-white/95 relative z-10">
+    <ui-card-header class="space-y-2">
+      <ui-card-title class="text-2xl font-semibold">Verify Email</ui-card-title>
+      <ui-card-description>
+        Enter your email address and we'll send you a verification link to confirm your account.
+      </ui-card-description>
+    </ui-card-header>
+
+    <ui-card-content class="space-y-6">
+      <!-- Success message -->
+      <ui-alert *ngIf="successMessage()" variant="default">
+        <div class="text-sm text-green-800">{{ successMessage() }}</div>
+      </ui-alert>
+
+      <!-- Error message -->
+      <ui-alert *ngIf="errorMessage()" variant="destructive">
+        <div class="text-sm">{{ errorMessage() }}</div>
+      </ui-alert>
+
+      <!-- Email input -->
+      <div class="space-y-2">
+        <ui-label for="email">Email Address</ui-label>
+        <ui-input
+          id="email"
+          type="email"
+          placeholder="Enter your registered email"
+          [(ngModel)]="email"
+          [disabled]="loading() || cooldownSeconds() > 0"
+          (keyup.enter)="onSubmit()"
+        ></ui-input>
+      </div>
+
+      <!-- Submit button -->
+      <button
+        uiButton
+        (click)="onSubmit()"
+        [disabled]="loading() || cooldownSeconds() > 0"
+        class="w-full"
+      >
+        {{
+          loading()
+            ? 'Sending...'
+            : cooldownSeconds() > 0
+              ? `Resend in ${cooldownSeconds()}s`
+              : 'Send Verification Email'
+        }}
+      </button>
+
+      <!-- Divider -->
+      <ui-separator></ui-separator>
+
+      <!-- Links -->
+      <div class="space-y-2 text-center text-sm">
+        <div>
+          <span class="text-slate-600">Already verified? </span>
+          <a routerLink="/auth/login" class="text-primary hover:underline font-medium">
+            Go to Login
+          </a>
+        </div>
+        <div>
+          <span class="text-slate-600">Need help? </span>
+          <a routerLink="/auth/forgot-password" class="text-primary hover:underline font-medium">
+            Forgot Password
+          </a>
+        </div>
+      </div>
+    </ui-card-content>
+  </ui-card>
+</div>
